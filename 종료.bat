@@ -1,4 +1,5 @@
 @echo off
+chcp 949 >nul
 title 주차등록 자동화 도우미 종료
 REM 4173 포트를 쓰는 서버(node)를 종료
 set "found="

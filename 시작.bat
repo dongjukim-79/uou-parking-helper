@@ -1,4 +1,5 @@
 @echo off
+chcp 949 >nul
 cd /d "%~dp0"
 title 주차등록 자동화 도우미
 set "PORT=4173"

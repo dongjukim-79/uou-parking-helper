@@ -1,4 +1,5 @@
 @echo off
+chcp 949 >nul
 cd /d "%~dp0"
 title 주차등록 자동화 도우미 - 최초 설치
 
@@ -46,7 +47,8 @@ echo.
 
 REM 바탕화면에 '주차등록 자동화 도우미' 바로가기 생성
 echo 바탕화면 바로가기 생성 중...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\주차등록 자동화 도우미.lnk'); $s.TargetPath='%~dp0시작.bat'; $s.WorkingDirectory='%~dp0'; if (Test-Path '%~dp0build\icon.ico') { $s.IconLocation='%~dp0build\icon.ico' }; $s.Save()" 2>nul
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0launcher\make-shortcut.ps1" "%~dp0." "주차등록 자동화 도우미" "시작.bat"
+if errorlevel 1 echo [안내] 바로가기를 만들지 못했습니다. 이 폴더의 '시작.bat'으로 실행하세요.
 
 echo.
 echo ============================================

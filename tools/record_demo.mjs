@@ -52,14 +52,14 @@ caption = '4단계 · [주차등록하기]를 누르면 한 대씩 자동으로 
 await click('#btnRun');
 const t0 = Date.now(); let last = '';
 while (Date.now() - t0 < 60000) {
-  const st = await pg.evaluate(() => [document.querySelector('#console').childElementCount, !!document.querySelector('.run-dot'), document.querySelector('.report-time')?.textContent].join('|'));
+  const st = await pg.evaluate(() => [document.querySelector('#console').childElementCount, !!document.querySelector('.report-box .badge-yellow'), document.querySelector('.report-time')?.textContent].join('|'));
   if (st !== last) { await shot(260); last = st; if (/7\/7|5\/7/.test(st)) await still('running'); }
-  if (/\|false\|.*소요/.test(st)) break;
+  if (/\|false\|.*걸린/.test(st)) break;
   await sleep(120);
 }
 caption = '끝 · 성공·미발견을 보고서로 확인합니다'; await sleep(500); await scrollTo(1); await still('done'); await hold(3600);
 // 설정 화면
-await pg.click('[data-view="settings"].menu-item'); await sleep(200);
+await pg.click('.tab[data-view="settings"]'); await sleep(200);
 await pg.evaluate(() => { document.querySelector('#__c').style.display = 'none'; document.querySelector('#cfgCsvUrl').value = 'https://docs.google.com/spreadsheets/d/e/…/pub?output=csv'; document.querySelector('#console').innerHTML = ''; document.querySelector('#main').scrollTop = 0; });
 await still('settings');
 // 가상 할인 시스템 화면(자동화 브라우저가 보는 화면)

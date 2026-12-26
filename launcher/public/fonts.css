@@ -1,0 +1,7 @@
+/* 윤고딕은 상용 글꼴이라 저장소에 없다(각 PC의 fonts/에 있을 때만 쓰인다). 없으면 함께 넣은 Pretendard(OFL)로 보인다. */
+@font-face { font-family: "YoonGothic"; font-weight: 400; src: url("fonts/YDYGO135.ttf"); font-display: swap; }
+@font-face { font-family: "YoonGothic"; font-weight: 600; src: url("fonts/YDYGO155.ttf"); font-display: swap; }
+@font-face { font-family: "YoonGothic"; font-weight: 700; src: url("fonts/YDYGO165.ttf"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 400; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 600; src: url("fonts/Pretendard-SemiBold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pretendard"; font-weight: 700; src: url("fonts/Pretendard-Bold.woff2") format("woff2"); font-display: swap; }

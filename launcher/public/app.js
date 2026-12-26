@@ -9,10 +9,10 @@ let selectedDiscount = null;
 let lastQr = null;
 
 // ── 뷰 전환 ──────────────────────────────────────────────────
-document.querySelectorAll('.menu-item[data-view]').forEach((btn) => {
+document.querySelectorAll('.tab[data-view]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.menu-item').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('.tab[data-view]').forEach((b) => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
+    btn.classList.add('active'); btn.setAttribute('aria-current', 'page');
     const v = btn.dataset.view;
     document.querySelectorAll('.view').forEach((s) => s.classList.toggle('active', s.dataset.view === v));
   });
@@ -46,19 +46,19 @@ function renderReport() {
   if (live.active) {
     const sec = Math.floor((Date.now() - live.startTs) / 1000);
     const done = live.success + live.fail;
-    timeLine = `<div class="report-time running">⏱ 진행 중 <b>${fmtClock(sec)}</b>${live.total ? ` · ${done}/${live.total}대` : ''}</div>`;
+    timeLine = `<div class="report-time running">진행 중 <b>${fmtClock(sec)}</b>${live.total ? ` · ${done}/${live.total}대` : ''}</div>`;
   } else if (live.finalElapsed) {
-    timeLine = `<div class="report-time">⏱ 소요 시간 <b>${live.finalElapsed}</b>${live.avgSec != null ? ` · 대당 평균 ${live.avgSec}초` : ''}</div>`;
+    timeLine = `<div class="report-time">걸린 시간 <b>${live.finalElapsed}</b>${live.avgSec != null ? ` · 대당 평균 ${live.avgSec}초` : ''}</div>`;
   } else {
-    timeLine = `<div class="report-time">⏱ 대기 중 — 주차등록하기를 누르면 시작됩니다</div>`;
+    timeLine = `<div class="report-time">대기 중 — [주차등록하기]를 누르면 시작합니다</div>`;
   }
-  const skipLine = live.skipped ? `<div class="report-skip">⏭ 건너뜀 ${live.skipped}대 (이미 등록 완료)</div>` : '';
+  const skipLine = live.skipped ? `<div class="report-skip">건너뜀 ${live.skipped}대 (이미 등록한 차)</div>` : '';
   $('#reportBox').innerHTML = `
-    <h4>등록 보고서${live.active ? ' <span class="run-dot">실행 중</span>' : ''}</h4>
+    <h2>등록 보고서${live.active ? ' <span class="badge badge-yellow">실행 중</span>' : ''}</h2>
     <div class="report-stats">
-      <div class="stat t"><div class="num">${live.total}</div><div class="lbl">총 등록</div></div>
+      <div class="stat t"><div class="num">${live.total}</div><div class="lbl">대상</div></div>
       <div class="stat s"><div class="num">${live.success}</div><div class="lbl">성공</div></div>
-      <div class="stat f"><div class="num">${live.fail}</div><div class="lbl">실패/미발견</div></div>
+      <div class="stat f"><div class="num">${live.fail}</div><div class="lbl">실패·미발견</div></div>
     </div>
     ${timeLine}${skipLine}`;
 }
@@ -124,7 +124,9 @@ async function loadConfig() {
     const isFree = /무료/.test(d);                       // 무료 / 유료 구분
     const main = d.replace(/\s?(무료|유료)$/, '');        // "5시간 후불권"
     const kind = isFree ? '무료' : '유료';
-    const opt = document.createElement('div');
+    const opt = document.createElement('button');
+    opt.type = 'button';
+    opt.setAttribute('role', 'radio');
     opt.className = 'discount-opt';
     opt.dataset.value = d;
     opt.innerHTML = `<span class="d-name">${main}</span>` +
@@ -142,12 +144,15 @@ async function loadConfig() {
   $('#cfgNicePw').value = '';
   $('#pwHint').textContent = config.hasPwSaved ? '(암호화 저장됨 — 변경 시에만 입력)' : '(미설정)';
   $('#credLine').textContent = config.hasCredentials
-    ? `계정: ${config.credentialId}` : '⚠️ 로그인 정보 없음 (설정에서 입력)';
+    ? `계정: ${config.credentialId}` : '로그인 정보 없음 — 설정에서 입력';
 }
 
 function selectDiscount(d) {
   selectedDiscount = d;
-  document.querySelectorAll('.discount-opt').forEach((o) => o.classList.toggle('sel', o.dataset.value === d));
+  document.querySelectorAll('.discount-opt').forEach((o) => {
+    o.classList.toggle('sel', o.dataset.value === d);
+    o.setAttribute('aria-checked', o.dataset.value === d);
+  });
 }
 
 // ── 세션 상태 ────────────────────────────────────────────────
@@ -197,23 +202,22 @@ $('#btnQrFolder').addEventListener('click', () => {
 $('#btnQrPrint').addEventListener('click', () => {
   if (!lastQr) return;
   const w = window.open('', '_blank');
-  w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>주차등록 QR</title>
+  w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>주차등록 QR</title><link rel="stylesheet" href="${location.origin}/fonts.css">
   <style>
     @page { size: A4; margin: 0; }
-    body { font-family: 'Malgun Gothic', sans-serif; text-align:center; margin:0; padding:60px 40px; }
-    h1 { color:#006B3C; font-size:42px; margin:0 0 8px; }
-    p.sub { color:#58595B; font-size:20px; margin:0 0 40px; }
-    img { width:420px; height:420px; border:1px solid #E5E5E5; }
-    .steps { margin-top:40px; color:#333; font-size:22px; line-height:1.9; }
-    .foot { margin-top:50px; color:#999; font-size:16px; }
-    .bar { height:10px; background:#006B3C; }
-  </style></head><body onload="window.print()">
-    <div class="bar"></div>
+    /* 정본 Print Rules: 밝은 바탕 + 초록 글자, 시그니처는 하나만 */
+    body { font-family: YoonGothic, Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; text-align:center; margin:0; padding:22mm 15mm; color:#222222; letter-spacing:-.02em; word-break:keep-all; }
+    h1 { color:#006B3C; font-size:15mm; font-weight:700; line-height:1.25; letter-spacing:-.03em; margin:0 0 4mm; }
+    p.sub { font-size:6.6mm; line-height:1.55; margin:0 0 12mm; }
+    img.qr { width:110mm; height:110mm; }
+    .steps { margin-top:10mm; font-size:6.6mm; line-height:1.9; }
+    img.sign { height:14mm; margin-top:16mm; }
+  </style></head><body onload="document.fonts.ready.then(() => window.print())">
     <h1>행사 주차 등록</h1>
     <p class="sub">아래 QR을 스캔하여 차량번호를 등록해 주세요</p>
-    <img src="${lastQr.dataUrl}" />
+    <img class="qr" src="${lastQr.dataUrl}" alt="주차등록 QR" />
     <div class="steps">① 휴대폰 카메라로 QR 스캔<br>② 차량번호 전체 입력<br>③ 제출 완료</div>
-    <div class="foot">University of Ulsan · ${lastQr.date}</div>
+    <img class="sign" src="${location.origin}/assets/uou-signature-uou-horizontal.svg" alt="울산대학교" />
   </body></html>`);
   w.document.close();
 });
@@ -223,10 +227,10 @@ $('#btnRefresh').addEventListener('click', loadPlates);
 async function loadPlates() {
   $('#plateSummary').textContent = '불러오는 중...';
   const r = await api('/api/plates');
-  if (r.error) { $('#plateSummary').textContent = '⚠️ ' + r.error; $('#plateList').innerHTML = ''; return; }
+  if (r.error) { $('#plateSummary').textContent = '오류: ' + r.error; $('#plateList').innerHTML = ''; return; }
   const total = r.rows ? r.rows.length : r.plates.length;
   const done = r.registeredCount || 0;
-  $('#plateSummary').innerHTML = `전체 <b>${total}</b>대 · 등록완료 <b style="color:var(--primary)">${done}</b> · 미등록 <b>${total - done}</b>`;
+  $('#plateSummary').innerHTML = `전체 <b>${total}</b>대 · 등록완료 <b>${done}</b> · 미등록 <b>${total - done}</b>`;
   $('#plateList').innerHTML = (r.rows || []).map((row) =>
     `<span class="plate-chip ${row.registered ? 'done' : 'pending'}">${esc(row.plate)}${row.name ? `<small>${esc(row.name)}</small>` : ''}</span>`).join('');
 }
@@ -281,7 +285,7 @@ $('#btnSaveConfig').addEventListener('click', async () => {
     const c = await api('/api/config');
     $('#pwHint').textContent = c.hasPwSaved ? '(암호화 저장됨 — 변경 시에만 입력)' : '(미설정)';
     $('#credLine').textContent = c.hasCredentials
-      ? `계정: ${c.credentialId}` : '⚠️ 로그인 정보 없음 (설정에서 입력)';
+      ? `계정: ${c.credentialId}` : '로그인 정보 없음 — 설정에서 입력';
   }
 });
 
@@ -336,7 +340,7 @@ $('#btnReset').addEventListener('click', async () => {
 $('#btnExit').addEventListener('click', async () => {
   if (!confirm('프로그램을 종료할까요?')) return;
   await api('/api/exit', { method: 'POST' });
-  document.body.innerHTML = '<div style="display:flex;height:100vh;align-items:center;justify-content:center;font-size:22px;color:#006B3C;font-family:sans-serif">프로그램이 종료되었습니다. 이 창을 닫아주세요.</div>';
+  document.body.innerHTML = '<div class="goodbye">프로그램이 종료되었습니다. 이 창을 닫아 주세요.</div>';
   setTimeout(() => window.close(), 500);
 });
 

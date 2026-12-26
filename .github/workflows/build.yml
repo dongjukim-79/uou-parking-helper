@@ -58,7 +58,9 @@ jobs:
           Copy-Item . "$env:RUNNER_TEMP\주차 등록" -Recurse
           Set-Location "$env:RUNNER_TEMP\주차 등록"
           cmd /c "설치.bat < nul"
-          if (-not (Test-Path ([Environment]::GetFolderPath('Desktop') + '\주차등록 자동화 도우미.lnk'))) { throw '바탕화면 바로가기가 없음' }
+          $l = (New-Object -ComObject Shell.Application).NameSpace([Environment]::GetFolderPath('Desktop')).ParseName('주차등록 자동화 도우미.lnk')
+          if (-not $l) { throw '바탕화면 바로가기가 없음' }
+          if (-not (Test-Path -LiteralPath $l.GetLink.Path)) { throw "바로가기가 가리키는 파일이 없음: $($l.GetLink.Path)" }
       - name: 시작.bat → 종료.bat
         shell: pwsh
         run: |
