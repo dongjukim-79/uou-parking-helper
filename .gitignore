@@ -1,0 +1,24 @@
+# 다시 받을 수 있는 것·빌드 결과
+node_modules/
+pw-browsers/
+dist-app/
+
+# 비밀번호·로그인 세션·등록 기록 (기기마다 따로 준비)
+.env
+.env.*
+!.env.example
+data/
+
+# 윤고딕(상용 글꼴) — 각자 PC에만 둔다. launcher/public/fonts/ 에 직접 넣는다.
+launcher/public/fonts/*.ttf
+
+# UOU 디자인 문법 사본 — 정본은 GitHub dongjukim-79/uou-design-md
+Claude_Design_MD_UOU/
+
+# 찌꺼기
+.DS_Store
+._*
+*.bak
+
+# 설명 영상 중간 결과
+docs/motion/scenes.js

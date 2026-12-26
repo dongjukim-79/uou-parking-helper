@@ -1,0 +1,76 @@
+{
+  "name": "uou-parking-helper",
+  "version": "1.2.0",
+  "description": "주차등록 자동화 도우미 — QR로 모은 차량번호를 nicepark 웹할인시스템에 일괄 등록",
+  "author": "Kim DongJu",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "node launcher/server.js",
+    "login": "node automation/auth.js",
+    "test": "node tests/e2e.mjs",
+    "app": "electron .",
+    "dist:win": "electron-builder --win --publish never"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.22.3",
+    "playwright": "1.66.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.dongjukim79.parkinghelper",
+    "productName": "주차등록 자동화 도우미",
+    "asar": false,
+    "directories": {
+      "output": "dist-app",
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "!Claude_Design_MD_UOU/**",
+      "!data/**",
+      "!dist-app/**",
+      "!build/**",
+      "!pw-browsers/**",
+      "!docs/**",
+      "!tests/**",
+      "!tools/**",
+      "!.github/**",
+      "!.env",
+      "!*.bat",
+      "!*.command",
+      "!**/*.md",
+      "!**/node_modules/playwright-core/.local-browsers/**"
+    ],
+    "extraResources": [
+      {
+        "from": "pw-browsers",
+        "to": "pw-browsers"
+      }
+    ],
+    "artifactName": "UOU-Parking-Helper-${version}-win.${ext}",
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "주차등록 자동화 도우미"
+    }
+  },
+  "homepage": "https://github.com/dongjukim-79/uou-parking-helper",
+  "engines": {
+    "node": ">=20"
+  }
+}

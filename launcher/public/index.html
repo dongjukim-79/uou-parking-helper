@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>주차등록 자동화 도우미</title>
+<link rel="icon" href="assets/uou_sm_01.gif" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <!-- ── 좌측: 스크립트 메뉴 ───────────────────────── -->
+  <aside id="sidebar">
+    <div class="brand">
+      <img src="assets/uou_sm_01.gif" alt="UOU" class="brand-mark" />
+      <div class="brand-text">
+        <div class="brand-ko">울산대학교</div>
+        <div class="brand-en">주차등록 자동화 도우미</div>
+      </div>
+    </div>
+
+    <nav class="menu" id="menu">
+      <div class="menu-label">자동화 업무</div>
+      <button class="menu-item active" data-view="parking">
+        <span class="dot"></span> 주차 자동등록
+      </button>
+      <button class="menu-item disabled" disabled>
+        <span class="dot"></span> (업무 추가 예정)
+      </button>
+
+      <div class="menu-label" style="margin-top:auto">시스템</div>
+      <button class="menu-item" data-view="settings">
+        <span class="dot"></span> 설정
+      </button>
+    </nav>
+
+    <!-- 로그인 세션 -->
+    <div class="session-box">
+      <div class="session-row">
+        <span>로그인 세션</span>
+        <span id="sessionStatus" class="badge badge-off">확인중</span>
+      </div>
+      <div class="session-actions">
+        <button id="btnLogin" class="btn btn-outline btn-sm">세션 실행</button>
+        <button id="btnClearSession" class="btn btn-ghost btn-sm">세션 삭제</button>
+      </div>
+      <div class="cred-line" id="credLine"></div>
+    </div>
+
+    <button id="btnExit" class="btn btn-exit">⏻ 프로그램 종료</button>
+  </aside>
+
+  <!-- ── 중앙: 선택된 업무 컨트롤 ───────────────────── -->
+  <main id="main">
+    <!-- 주차 자동등록 -->
+    <section class="view active" data-view="parking">
+      <header class="view-head">
+        <h1>주차 자동등록</h1>
+        <p class="lead">QR로 수집한 차량번호를 nicepark에 자동 등록합니다.</p>
+      </header>
+
+      <!-- STEP 1 QR -->
+      <div class="card">
+        <div class="card-step">STEP 1</div>
+        <h2>주차등록 QR 생성</h2>
+        <p class="muted">참가자가 스캔하면 구글폼이 열려 차량번호를 입력합니다. 생성 시 날짜 폴더에 PNG가 저장됩니다.</p>
+        <div class="qr-area">
+          <div class="qr-box" id="qrBox"><span class="qr-empty">QR 미생성</span></div>
+          <div class="qr-side">
+            <button id="btnQr" class="btn btn-primary">QR 생성</button>
+            <div class="qr-actions hidden" id="qrActions">
+              <button id="btnQrDownload" class="btn btn-outline btn-sm">공유(다운로드)</button>
+              <button id="btnQrPrint" class="btn btn-outline btn-sm">A4 인쇄</button>
+              <button id="btnQrFolder" class="btn btn-ghost btn-sm">폴더 열기</button>
+            </div>
+            <div class="qr-meta" id="qrMeta"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 차량번호 -->
+      <div class="card">
+        <div class="card-step">STEP 2</div>
+        <h2>차량번호 수집 현황</h2>
+        <div class="row-between">
+          <p class="muted">구글시트에서 등록된 차량번호를 불러옵니다.</p>
+          <div style="display:flex; gap:8px;">
+            <button id="btnClearReg" class="btn btn-ghost btn-sm">등록 기록 초기화</button>
+            <button id="btnRefresh" class="btn btn-outline btn-sm">새로고침</button>
+          </div>
+        </div>
+        <div class="plate-summary" id="plateSummary">아직 불러오지 않음</div>
+        <div class="plate-list" id="plateList"></div>
+      </div>
+
+      <!-- STEP 3 할인 -->
+      <div class="card">
+        <div class="card-step">STEP 3</div>
+        <h2>주차할인 방식 선택</h2>
+        <div class="discount-grid" id="discountGrid"></div>
+      </div>
+
+      <!-- STEP 4 실행 -->
+      <div class="card">
+        <div class="card-step">STEP 4</div>
+        <h2>주차등록 실행</h2>
+        <div class="run-row">
+          <div class="run-opts">
+            <label class="toggle">
+              <input type="checkbox" id="skipToggle" checked />
+              <span>이미 등록한 차량 건너뛰기</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="headlessToggle" />
+              <span>백그라운드 실행 (headless)</span>
+            </label>
+          </div>
+          <button id="btnRun" class="btn btn-primary btn-lg">주차등록하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 설정 -->
+    <section class="view" data-view="settings">
+      <header class="view-head">
+        <h1>설정</h1>
+        <p class="lead">로그인 정보, 구글폼/시트 연동, 저장 폴더, 기본 옵션을 설정합니다.</p>
+      </header>
+      <div class="card">
+        <h2>nicepark 로그인 정보</h2>
+        <p class="muted">웹할인시스템 통합로그인 계정. <b>암호화해서 이 PC에만</b> 저장합니다(암호화 열쇠는 macOS 키체인·Windows 계정 보호에 보관). 다른 PC로 파일을 옮기면 다시 입력해야 합니다.</p>
+        <label class="field">
+          <span>아이디</span>
+          <input type="text" id="cfgNiceId" autocomplete="off" placeholder="아이디" />
+        </label>
+        <label class="field">
+          <span>비밀번호 <em id="pwHint"></em></span>
+          <input type="password" id="cfgNicePw" autocomplete="new-password" placeholder="비밀번호" />
+        </label>
+      </div>
+      <div class="card">
+        <h2>구글폼 · 구글시트 연동</h2>
+        <label class="field">
+          <span>구글폼 공개 URL <em>(QR이 가리킬 주소)</em></span>
+          <input type="url" id="cfgFormUrl" placeholder="https://forms.gle/..." />
+        </label>
+        <label class="field">
+          <span>구글시트 게시 CSV URL <em>(응답 데이터)</em></span>
+          <input type="url" id="cfgCsvUrl" placeholder="https://docs.google.com/spreadsheets/.../pub?output=csv" />
+        </label>
+        <details class="help">
+          <summary>CSV URL 만드는 법</summary>
+          <ol>
+            <li>구글폼 → 응답 → 구글시트로 연결</li>
+            <li>시트에서 <b>파일 → 공유 → 웹에 게시</b></li>
+            <li>게시 대상을 해당 시트, 형식을 <b>CSV</b>로 선택 후 게시</li>
+            <li>나오는 URL을 위 칸에 붙여넣기</li>
+          </ol>
+        </details>
+        <label class="field" style="margin-top:16px">
+          <span>Apps Script 웹앱 URL <em>(선택 — 시트에 '등록상태' 기록)</em></span>
+          <input type="url" id="cfgAppsUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        </label>
+        <p class="muted" style="margin:-6px 0 8px">
+          이 칸에는 <b>Apps Script를 '웹 앱'으로 배포하면 나오는 주소</b>(<code>…/exec</code>로 끝남)를 넣습니다.
+          시트 주소나 편집기 주소가 아닙니다.
+        </p>
+        <div class="help-btns">
+          <button id="btnCopyScript" type="button" class="btn btn-outline btn-sm">📋 스크립트 복사</button>
+          <button id="btnTestApps" type="button" class="btn btn-outline btn-sm">🔌 연결 테스트</button>
+          <span id="appsTestMsg" class="apps-test-msg"></span>
+        </div>
+        <details class="help" open>
+          <summary>시트에 등록상태를 표시하려면 — 따라하기 (1회, 약 2분)</summary>
+          <ol>
+            <li>차량번호가 쌓이는 <b>구글시트</b>를 연다.</li>
+            <li>상단 메뉴 <b>확장 프로그램 → Apps Script</b> 클릭 (새 탭에 편집기가 열림).</li>
+            <li>위 <b>「📋 스크립트 복사」</b> 버튼을 누른다 → 편집기의 <b>기존 코드를 전부 지우고</b> 붙여넣기 → 저장(Ctrl/⌘+S).</li>
+            <li>오른쪽 위 <b>배포 → 새 배포</b> → 톱니바퀴 ⚙️ 에서 유형 <b>웹 앱</b> 선택.</li>
+            <li><b>다음 사용자로 실행: 나(본인)</b>, <b>액세스 권한: 모든 사용자</b> 로 설정 → <b>배포</b>.</li>
+            <li>처음이면 권한 승인: 계정 선택 → <b>고급</b> → <b>'(프로젝트)로 이동'</b> → <b>허용</b> <em>(본인 시트라 안전)</em>.</li>
+            <li>완료 화면의 <b>웹 앱 URL</b>(<code>…/exec</code>)을 복사 → <b>위 입력란</b>에 붙여넣고 아래 <b>설정 저장</b>.</li>
+            <li>위 <b>「🔌 연결 테스트」</b>로 확인. 성공하면 등록할 때마다 시트의 <b>등록상태</b> 열에 "등록완료"가 자동 기록됩니다.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="card">
+        <h2>저장 · 실행 옵션</h2>
+        <label class="field">
+          <span>QR 저장 메인 폴더</span>
+          <input type="text" id="cfgMainFolder" placeholder="~/Documents/주차등록_QR" />
+        </label>
+        <label class="field">
+          <span>기본 할인 방식</span>
+          <select id="cfgDiscount"></select>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="cfgHeadless" />
+          <span>기본 백그라운드 실행(headless)</span>
+        </label>
+      </div>
+      <button id="btnSaveConfig" class="btn btn-primary">설정 저장</button>
+      <span id="cfgSaved" class="saved-msg"></span>
+
+      <div class="card danger-zone">
+        <h2>전체 초기화</h2>
+        <p class="muted">저장된 <b>모든 설정 · 로그인 정보 · 로그인 세션 · 등록 기록</b>을 삭제하고 처음 상태로 되돌립니다. 되돌릴 수 없습니다.</p>
+        <button id="btnReset" class="btn btn-danger">⚠️ 전체 초기화</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── 우측: 콘솔 ─────────────────────────────────── -->
+  <aside id="console-pane">
+    <div class="console-head">
+      <h3>실행 콘솔</h3>
+      <button id="btnClearConsole" class="btn btn-ghost btn-sm">지우기</button>
+    </div>
+    <div id="console" class="console"></div>
+    <div id="reportBox" class="report-box"></div>
+  </aside>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
