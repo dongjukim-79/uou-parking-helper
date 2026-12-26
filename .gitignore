@@ -21,4 +21,4 @@ Claude_Design_MD_UOU/
 *.bak
 
 # 설명 영상 중간 결과
-docs/motion/scenes.js
+docs/*/scenes.js

@@ -1,3 +1,5 @@
+**처음이라면 [설치 방법 영상(1분 15초)](https://dongjukim-79.github.io/uou-parking-helper/)부터 보세요.**
+
 QR로 모은 차량번호를 nicepark 웹할인시스템에 일괄 등록하는 프로그램의 첫 공개판입니다.
 
 | 내 컴퓨터 | 받을 파일 |

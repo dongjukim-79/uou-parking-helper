@@ -4,13 +4,19 @@
 
 행사 참석자의 차량번호를 QR과 구글폼으로 모아 [nicepark 웹할인시스템](https://npdc-i.nicepark.co.kr/)에 한 대씩 자동으로 등록하고, 결과를 보고서로 보여 주는 프로그램입니다. Windows와 macOS에서 씁니다.
 
-[![주차등록 자동화 도우미 — QR 생성부터 등록 보고서까지](docs/readme-demo.gif)](https://dongjukim-79.github.io/uou-parking-helper/)
+### ▶ [설치 방법 영상부터 보기 (1분 15초, 소리·자막)](https://dongjukim-79.github.io/uou-parking-helper/)
 
-▶ **사용 설명 영상(소리·자막): <https://dongjukim-79.github.io/uou-parking-helper/>** (2분 19초) — 위 그림은 실제 프로그램을 가상 자료로 돌린 화면이고, 차량번호와 이름은 모두 지어낸 값입니다.
+[![설치 방법 — 윈도우와 맥에서 설치하고 처음 설정하기](docs/install-demo.gif)](https://dongjukim-79.github.io/uou-parking-helper/)
+
+설명서를 읽지 않아도 영상만 따라 하면 설치와 첫 설정이 끝납니다. 같은 페이지에 [사용 설명 영상](https://dongjukim-79.github.io/uou-parking-helper/usage.html)(2분 19초)과 글 설명서도 있습니다.
 
 > **비공식 도구입니다.** 울산대학교나 나이스파크가 만들거나 보증하지 않습니다. 본인에게 발급된 계정으로만, 소속 기관과 nicepark의 이용 조건 안에서 쓰세요.
 
 ## 할 수 있는 일
+
+![주차등록 자동화 도우미 — QR 생성부터 등록 보고서까지](docs/readme-demo.gif)
+
+위 그림은 실제 프로그램을 가상 자료로 돌린 화면이고, 차량번호와 이름은 모두 지어낸 값입니다.
 
 | 단계 | 하는 일 |
 |---|---|
