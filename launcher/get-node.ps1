@@ -13,7 +13,10 @@ try {
   if (-not $m.Success) { throw 'Node.js file not found' }
   $zip = Join-Path $tmp 'node.zip'
   Invoke-WebRequest "$base/$($m.Groups[2].Value)" -OutFile $zip -UseBasicParsing
-  if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $m.Groups[1].Value) { throw 'Node.js checksum mismatch' }
+  # Not Get-FileHash: it is missing when Windows PowerShell is started from PowerShell 7
+  $fs = [IO.File]::OpenRead($zip)
+  try { $hash = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($fs)).Replace('-', '') } finally { $fs.Dispose() }
+  if ($hash -ne $m.Groups[1].Value) { throw 'Node.js checksum mismatch' }
   & "$env:SystemRoot\System32\tar.exe" -xf $zip -C $tmp
   if ($LASTEXITCODE) { throw 'unzip failed' }
   $new = Join-Path $dir '.node'
