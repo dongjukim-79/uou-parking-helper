@@ -13,3 +13,5 @@ QR로 모은 차량번호를 nicepark 웹할인시스템에 일괄 등록하는 
 - 뒤 4자리가 같은 차가 여러 대여도 전체 번호가 맞는 차만 등록합니다.
 
 설치 화면의 보안 경고와 사용법은 [README](https://github.com/dongjukim-79/uou-parking-helper#설치)를 보세요.
+
+**같은 제작자의 도구:** [UWIN MCP](https://github.com/dongjukim-79/uwin-mcp-dist) · [울산대 규정 MCP](https://github.com/dongjukim-79/uou-rule-mcp) · [가명화 MCP](https://github.com/dongjukim-79/pseudonymizer-mcp) · [행사의 여왕](https://github.com/dongjukim-79/UOU_Event_Helper) · [UOU 디자인 문법](https://github.com/dongjukim-79/uou-design-md) → [전체 보기](https://github.com/dongjukim-79/uou-parking-helper#함께-만든-도구)

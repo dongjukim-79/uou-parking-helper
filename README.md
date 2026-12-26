@@ -10,6 +10,10 @@
 
 설명서를 읽지 않아도 영상만 따라 하면 됩니다. 위 그림은 실제 프로그램을 가상 자료로 돌린 화면이고, 차량번호와 이름은 모두 지어낸 값입니다.
 
+<!-- family-line:start -->
+**같은 제작자의 도구:** [UWIN MCP](https://github.com/dongjukim-79/uwin-mcp-dist) · [울산대 규정 MCP](https://github.com/dongjukim-79/uou-rule-mcp) · [가명화 MCP](https://github.com/dongjukim-79/pseudonymizer-mcp) · [행사의 여왕](https://github.com/dongjukim-79/UOU_Event_Helper) · [UOU 디자인 문법](https://github.com/dongjukim-79/uou-design-md) → [전체 보기](#함께-만든-도구)
+<!-- family-line:end -->
+
 > **비공식 도구입니다.** 울산대학교나 나이스파크가 만들거나 보증하지 않습니다. 본인에게 발급된 계정으로만, 소속 기관과 nicepark의 이용 조건 안에서 쓰세요.
 
 ## 할 수 있는 일
