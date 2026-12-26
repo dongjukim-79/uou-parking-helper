@@ -1,11 +1,11 @@
-**처음이라면 [설치 방법 영상(1분 15초)](https://dongjukim-79.github.io/uou-parking-helper/)부터 보세요.**
+**처음이라면 [설치와 사용 방법 영상](https://dongjukim-79.github.io/uou-parking-helper/)부터 보세요.** 설치가 어려우면 Claude 데스크톱 앱의 코드 탭에 이 저장소 주소를 넣고 "설치해줘~"라고 부탁해도 됩니다.
 
 QR로 모은 차량번호를 nicepark 웹할인시스템에 일괄 등록하는 프로그램의 첫 공개판입니다.
 
 | 내 컴퓨터 | 받을 파일 |
 |---|---|
 | Windows 10·11 | `UOU-Parking-Helper-…-win.exe` (설치) 또는 `…-win.zip` (설치 없이 압축만 풀어 실행) |
-| macOS | `UOU-Parking-Helper-…-mac.zip` → 압축을 풀고 `install-mac.command` 실행 (Node.js 20 이상 필요) |
+| macOS | `UOU-Parking-Helper-…-mac.zip` → 압축을 풀고 `install-mac.command` 실행 |
 
 - 로그인 정보와 로그인 세션을 암호화해 저장합니다(macOS 키체인 · Windows 계정 보호).
 - 이 컴퓨터에서만 접속할 수 있게 막았습니다.

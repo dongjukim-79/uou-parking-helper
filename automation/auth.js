@@ -1,6 +1,7 @@
 // CLI: 로그인 세션 생성/저장  (npm run login [-- --headed])
 // 설정 화면에서 저장한(암호화된) 로그인 정보를 쓴다.
 import { loadConfig, withSession } from '../launcher/store.js';
+import '../launcher/browser.js';
 import { loginAndSaveSession } from './nicepark.js';
 
 const cfg = loadConfig();

@@ -6,9 +6,10 @@ set "PORT=4173"
 set "URL=http://127.0.0.1:%PORT%"
 
 REM 사전 점검
+if exist "%~dp0.node\node.exe" set "PATH=%~dp0.node;%PATH%"
 where node >nul 2>nul
 if errorlevel 1 (
-  echo [오류] Node.js가 없습니다. nodejs.org 에서 설치 후 '설치.bat'을 먼저 실행하세요.
+  echo [오류] 먼저 '설치.bat'을 실행하세요.
   pause & exit /b 1
 )
 if not exist "node_modules" (

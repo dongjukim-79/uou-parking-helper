@@ -4,19 +4,15 @@
 
 행사 참석자의 차량번호를 QR과 구글폼으로 모아 [nicepark 웹할인시스템](https://npdc-i.nicepark.co.kr/)에 한 대씩 자동으로 등록하고, 결과를 보고서로 보여 주는 프로그램입니다. Windows와 macOS에서 씁니다.
 
-### ▶ [설치 방법 영상부터 보기 (1분 15초, 소리·자막)](https://dongjukim-79.github.io/uou-parking-helper/)
+[![주차등록 자동화 도우미 — QR 생성부터 등록 보고서까지](docs/readme-demo.gif)](https://dongjukim-79.github.io/uou-parking-helper/)
 
-[![설치 방법 — 윈도우와 맥에서 설치하고 처음 설정하기](docs/install-demo.gif)](https://dongjukim-79.github.io/uou-parking-helper/)
+### ▶ [설치와 사용 방법 영상 보기 (3분, 소리·자막)](https://dongjukim-79.github.io/uou-parking-helper/)
 
-설명서를 읽지 않아도 영상만 따라 하면 설치와 첫 설정이 끝납니다. 같은 페이지에 [사용 설명 영상](https://dongjukim-79.github.io/uou-parking-helper/usage.html)(2분 19초)과 글 설명서도 있습니다.
+설명서를 읽지 않아도 영상만 따라 하면 됩니다. 위 그림은 실제 프로그램을 가상 자료로 돌린 화면이고, 차량번호와 이름은 모두 지어낸 값입니다.
 
 > **비공식 도구입니다.** 울산대학교나 나이스파크가 만들거나 보증하지 않습니다. 본인에게 발급된 계정으로만, 소속 기관과 nicepark의 이용 조건 안에서 쓰세요.
 
 ## 할 수 있는 일
-
-![주차등록 자동화 도우미 — QR 생성부터 등록 보고서까지](docs/readme-demo.gif)
-
-위 그림은 실제 프로그램을 가상 자료로 돌린 화면이고, 차량번호와 이름은 모두 지어낸 값입니다.
 
 | 단계 | 하는 일 |
 |---|---|
@@ -31,6 +27,25 @@
 
 **[최신 버전 내려받기](https://github.com/dongjukim-79/uou-parking-helper/releases/latest)**
 
+### 어려우면 Claude에게 맡기기
+
+[Claude 데스크톱 앱](https://claude.ai/download)의 **코드** 탭(Claude Code)에 아래 글을 붙여 넣으세요.
+
+```text
+https://github.com/dongjukim-79/uou-parking-helper 이 프로그램을 내 컴퓨터에 설치해줘~
+```
+
+nicepark 아이디와 비밀번호는 Claude에게 알려 주지 말고, 설치가 끝난 뒤 프로그램의 **설정**에 직접 넣으세요.
+
+<details><summary>Claude(AI 도우미)가 따를 설치 순서</summary>
+
+- 사용자에게 nicepark 아이디·비밀번호를 묻거나 대신 입력하지 않는다. 설정 입력은 사용자가 프로그램 화면에서 한다.
+- 보안 기능(스마트 앱 컨트롤, SmartScreen, Gatekeeper)을 끄지 않는다. `.exe`가 막히면 소스로 설치한다.
+- **Windows**: 저장소 ZIP을 `%USERPROFILE%\UOU-Parking-Helper`에 풀고 그 폴더에서 `cmd /c "설치.bat < nul"`을 실행한다. Node.js가 없으면 설치 파일이 받아 그 폴더 안에 둔다. 바탕화면 아이콘 또는 `시작.bat`으로 시작한다.
+- **macOS**: 저장소를 받아 `bash install-mac.command < /dev/null`을 실행한다. Node.js가 없으면 설치 파일이 받아 프로그램 폴더 안에 둔다. `~/Applications/주차등록 자동화 도우미.app`으로 시작한다.
+- 확인: 실행한 뒤 `http://127.0.0.1:4173/api/session/status`가 응답하면 성공이다. `npm test`는 가짜 사이트로만 시험하며 실제 사이트에 접속하지 않는다.
+</details>
+
 ### Windows 10·11
 
 1. `UOU-Parking-Helper-…-win.exe`를 받아 실행합니다. Node.js나 브라우저를 따로 설치할 필요가 없습니다.
@@ -43,17 +58,15 @@
 
 서명하지 않은 `.exe`는 스마트 앱 컨트롤이 켜진 PC에서 실행되지 않습니다. 보안 기능을 끄지 말고 소스로 실행하세요.
 
-1. [Node.js LTS](https://nodejs.org/ko)(20 이상)를 설치합니다.
-2. 이 저장소의 **Code → Download ZIP**을 받아 압축을 풉니다.
-3. `설치.bat`을 한 번 실행한 뒤, 바탕화면 아이콘이나 `시작.bat`으로 시작합니다. 끝낼 때는 `종료.bat`을 씁니다.
+1. 이 저장소의 **Code → Download ZIP**을 받아 압축을 풉니다.
+2. `설치.bat`을 한 번 실행한 뒤, 바탕화면 아이콘이나 `시작.bat`으로 시작합니다. 끝낼 때는 `종료.bat`을 씁니다.
 </details>
 
 ### macOS
 
-1. [Node.js LTS](https://nodejs.org/ko)(20 이상)를 설치합니다.
-2. `UOU-Parking-Helper-…-mac.zip`을 받아 압축을 풉니다.
-3. **터미널**을 열어 `bash `(뒤에 한 칸 띄움)를 입력하고, 풀린 폴더의 `install-mac.command`를 터미널 창으로 끌어다 놓은 뒤 Enter를 누릅니다.
-4. **홈 폴더 > 응용 프로그램**의 **주차등록 자동화 도우미**로 시작합니다. Spotlight 검색으로도 열립니다.
+1. `UOU-Parking-Helper-…-mac.zip`을 받아 압축을 풉니다.
+2. **터미널**을 열어 `bash `(뒤에 한 칸 띄움)를 입력하고, 풀린 폴더의 `install-mac.command`를 터미널 창으로 끌어다 놓은 뒤 Enter를 누릅니다. 필요한 구성요소(Node.js 포함)는 알아서 받습니다.
+3. **홈 폴더 > 응용 프로그램**의 **주차등록 자동화 도우미**로 시작합니다. Spotlight 검색으로도 열립니다.
 
 프로그램은 `~/UOU-Parking-Helper`에 설치됩니다. 새 버전도 같은 방법으로 설치하면 설정은 그대로 남습니다.
 
@@ -92,7 +105,7 @@
 
 ```bash
 npm ci
-npx playwright install chromium
+npx playwright install --no-shell chromium
 npm start        # http://127.0.0.1:4173
 npm test         # 가짜 할인 사이트로 처음부터 끝까지 시험(실제 사이트에 접속하지 않음)
 ```

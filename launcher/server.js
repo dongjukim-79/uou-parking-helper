@@ -12,6 +12,7 @@ import {
   DATA_DIR, loadConfig, saveConfig, migratePlaintext, resetStore,
   hasSession, clearSession, withSession,
 } from './store.js';
+import './browser.js';
 import { runRegistration, loginAndSaveSession, DISCOUNTS } from '../automation/nicepark.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

@@ -33,6 +33,7 @@
     },
     "files": [
       "**/*",
+      "!.node/**",
       "!Claude_Design_MD_UOU/**",
       "!data/**",
       "!dist-app/**",
@@ -67,7 +68,11 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "shortcutName": "주차등록 자동화 도우미"
-    }
+    },
+    "electronLanguages": [
+      "ko",
+      "en-US"
+    ]
   },
   "homepage": "https://github.com/dongjukim-79/uou-parking-helper",
   "engines": {

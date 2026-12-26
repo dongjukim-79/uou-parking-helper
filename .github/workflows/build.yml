@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   windows-app:
     name: 윈도우 설치본
@@ -23,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npx playwright install chromium
+      - run: npx playwright install --no-shell chromium
       - run: npm run dist:win
       - name: 설치 파일로 조용히 설치
         shell: pwsh
@@ -48,6 +52,7 @@ jobs:
     name: 윈도우 소스 실행(.bat)
     runs-on: windows-latest
     timeout-minutes: 20
+    env: { PARKING_FORCE_NODE: '1' }   # Node.js가 없는 PC처럼 설치 파일이 직접 받게 한다
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -75,12 +80,13 @@ jobs:
         shell: pwsh
         run: |
           Set-Location "$env:RUNNER_TEMP\주차 등록"
-          npm test
+          .\.node\node.exe tests\e2e.mjs
 
   mac:
     name: 맥
     runs-on: macos-latest
     timeout-minutes: 20
+    env: { PARKING_FORCE_NODE: '1' }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -100,7 +106,7 @@ jobs:
           mkdir "$RUNNER_TEMP/un" && ditto -x -k UOU-Parking-Helper-*-mac.zip "$RUNNER_TEMP/un"
           bash "$RUNNER_TEMP"/un/*/install-mac.command < /dev/null
           codesign -v "$HOME/Applications/주차등록 자동화 도우미.app"
-          cp -R tests "$HOME/UOU-Parking-Helper/" && cd "$HOME/UOU-Parking-Helper" && npm test
+          cp -R tests "$HOME/UOU-Parking-Helper/" && cd "$HOME/UOU-Parking-Helper" && .node/bin/node tests/e2e.mjs
       - name: 아이콘으로 실행
         run: |
           open "$HOME/Applications/주차등록 자동화 도우미.app"

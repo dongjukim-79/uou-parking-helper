@@ -8,25 +8,27 @@ echo    주차등록 자동화 도우미 - 최초 설치 (1회만 실행)
 echo ============================================
 echo.
 
-REM Node.js 확인
+REM Node.js: 없으면 공식 배포본을 받아 이 폴더 안(.node)에만 둔다
+if exist "%~dp0.node\node.exe" set "PATH=%~dp0.node;%PATH%"
+if defined PARKING_FORCE_NODE goto getnode
 where node >nul 2>nul
+if errorlevel 1 goto getnode
+node -e "process.exit(parseInt(process.versions.node)>=20?0:1)"
+if errorlevel 1 goto getnode
+goto nodeok
+:getnode
+echo Node.js 받는 중... (약 30MB)
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0launcher\get-node.ps1" "%~dp0."
 if errorlevel 1 (
-  echo [오류] Node.js가 설치되어 있지 않습니다.
-  echo        https://nodejs.org 에서 LTS 버전을 먼저 설치한 뒤
-  echo        이 창을 닫고 다시 실행하세요.
-  echo.
+  echo [오류] Node.js를 받지 못했습니다. 인터넷 연결을 확인하고 다시 실행하세요.
   pause
   exit /b 1
 )
-for /f "delims=" %%v in ('node -v') do echo  - Node.js %%v 확인됨
+set "PATH=%~dp0.node;%PATH%"
+:nodeok
+for /f "delims=" %%v in ('node -v') do echo  - Node.js %%v
 echo.
 
-node -e "process.exit(parseInt(process.versions.node)>=20?0:1)"
-if errorlevel 1 (
-  echo [오류] Node.js 20 이상이 필요합니다. https://nodejs.org 에서 LTS를 설치하세요.
-  pause
-  exit /b 1
-)
 echo [1/2] 의존성 설치 중... (1~2분, 인터넷 필요)
 call npm ci --omit=dev --no-fund --no-audit
 if errorlevel 1 (
@@ -37,7 +39,7 @@ if errorlevel 1 (
 echo.
 
 echo [2/2] 자동화용 브라우저(Chromium) 다운로드 중... (~150MB)
-call npx playwright install chromium
+call npx playwright install --no-shell chromium
 if errorlevel 1 (
   echo [오류] 브라우저 설치 실패. 인터넷 연결을 확인하세요.
   pause

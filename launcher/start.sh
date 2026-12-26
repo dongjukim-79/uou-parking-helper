@@ -20,13 +20,14 @@ fail() {
 }
 
 # ── node 찾기 (아이콘으로 실행하면 PATH가 거의 비어 있다) ─────
-NODE_BIN="$(command -v node)"
+# 설치 파일이 넣어 둔 것(.node)을 먼저 쓴다
+NODE_BIN="$DIR/.node/bin/node"; [ -x "$NODE_BIN" ] || NODE_BIN="$(command -v node)"
 for p in "$HOME/.local/bin/node" /opt/homebrew/bin/node /usr/local/bin/node /usr/bin/node; do
   [ -n "$NODE_BIN" ] && break
   [ -x "$p" ] && NODE_BIN="$p"
 done
 [ -z "$NODE_BIN" ] && NODE_BIN="$(/bin/zsh -lic 'command -v node' 2>/dev/null | tail -1)"
-[ -x "$NODE_BIN" ] || fail "Node.js를 찾지 못했습니다. https://nodejs.org/ko 에서 LTS를 설치한 뒤 다시 실행하세요."
+[ -x "$NODE_BIN" ] || fail "프로그램 구성요소(Node.js)를 찾지 못했습니다. install-mac.command를 다시 실행하세요."
 
 # 아이콘(애플릿)이 끝나도 서버가 같이 죽지 않게 새 세션으로 떼어 낸다
 if [ "$1" = "--detach" ]; then

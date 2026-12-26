@@ -1,5 +1,6 @@
 # 다시 받을 수 있는 것·빌드 결과
 node_modules/
+.node/
 pw-browsers/
 dist-app/
 

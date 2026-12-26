@@ -10,12 +10,7 @@ finish() { [ -t 0 ] && read -r -p "Enter를 누르면 닫힙니다..." _; exit "
 die() { echo; echo "[오류] $1"; finish 1; }
 
 [ -f "$SRC/launcher/server.js" ] || die "압축을 먼저 풀고, 풀린 폴더 안의 설치 파일을 실행하세요."
-if ! command -v node >/dev/null 2>&1 || [ "$(node -p 'parseInt(process.versions.node)' 2>/dev/null || echo 0)" -lt 20 ]; then
-  open "https://nodejs.org/ko" 2>/dev/null
-  die "Node.js 20 이상(LTS)이 필요합니다. https://nodejs.org/ko 에서 설치한 뒤 이 파일을 다시 실행하세요."
-fi
-
-echo "[1/4] 프로그램 복사 → $DEST"
+echo "[1/5] 프로그램 복사 → $DEST"
 if [ "$SRC" != "$DEST" ]; then
   mkdir -p "$DEST" || die "설치 폴더를 만들지 못했습니다."
   for d in launcher automation apps-script; do rm -rf "${DEST:?}/$d"; done
@@ -24,13 +19,35 @@ if [ "$SRC" != "$DEST" ]; then
 fi
 cd "$DEST" || die "설치 폴더로 이동하지 못했습니다."
 
-echo "[2/4] 구성요소 설치(1~2분)"
+echo "[2/5] Node.js 준비"
+ok_node() { "$1" -e 'process.exit(parseInt(process.versions.node)>=20?0:1)' >/dev/null 2>&1; }
+if ok_node "$DEST/.node/bin/node"; then
+  export PATH="$DEST/.node/bin:$PATH"
+elif [ -z "$PARKING_FORCE_NODE" ] && command -v node >/dev/null 2>&1 && ok_node "$(command -v node)"; then
+  :
+else
+  # 없으면 공식 배포본을 받아 이 프로그램 폴더 안에만 둔다(관리자 비밀번호 필요 없음, 다른 프로그램에 영향 없음)
+  case "$(uname -m)" in arm64) ARCH=arm64 ;; *) ARCH=x64 ;; esac
+  BASE="https://nodejs.org/dist/latest-v24.x"
+  NTMP="$(mktemp -d)"
+  LINE="$(curl -fsSL "$BASE/SHASUMS256.txt" | grep -E " node-v[0-9.]+-darwin-$ARCH\.tar\.gz$" | head -1)"
+  [ -n "$LINE" ] || die "Node.js를 받지 못했습니다. 인터넷 연결을 확인하세요."
+  curl -fL --progress-bar -o "$NTMP/node.tar.gz" "$BASE/${LINE##* }" || die "Node.js를 받지 못했습니다. 인터넷 연결을 확인하세요."
+  [ "$(shasum -a 256 "$NTMP/node.tar.gz" | cut -d' ' -f1)" = "${LINE%% *}" ] || die "받은 Node.js 파일이 온전하지 않습니다. 다시 실행하세요."
+  rm -rf "$DEST/.node"; mkdir -p "$DEST/.node"
+  tar -xzf "$NTMP/node.tar.gz" -C "$DEST/.node" --strip-components=1 || die "Node.js의 압축을 풀지 못했습니다."
+  rm -rf "$NTMP"
+  export PATH="$DEST/.node/bin:$PATH"
+fi
+echo "  Node.js $(node -v)"
+
+echo "[3/5] 구성요소 설치(1~2분)"
 npm ci --omit=dev --no-fund --no-audit || die "구성요소를 설치하지 못했습니다. 인터넷 연결을 확인하세요."
 
-echo "[3/4] 자동화용 브라우저(Chromium) 받기"
-npx playwright install chromium || die "브라우저를 받지 못했습니다. 인터넷 연결을 확인하세요."
+echo "[4/5] 자동화용 브라우저(Chromium) 받기"
+npx playwright install --no-shell chromium || die "브라우저를 받지 못했습니다. 인터넷 연결을 확인하세요."
 
-echo "[4/4] 응용 프로그램 아이콘 만들기"
+echo "[5/5] 응용 프로그램 아이콘 만들기"
 mkdir -p "$APPS"; rm -rf "$APP"
 osacompile -o "$APP" -e "do shell script \"/bin/bash \" & quoted form of \"$DEST/launcher/start.sh\" & \" --detach\"" || die "아이콘을 만들지 못했습니다."
 TMP="$(mktemp -d)"; ICON="$TMP/icon.iconset"; mkdir "$ICON"
