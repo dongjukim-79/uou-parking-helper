@@ -44,12 +44,13 @@ set "C1=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
 set "C2=%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
 set "E1=%ProgramFiles%\Microsoft\Edge\Application\msedge.exe"
 set "E2=%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe"
-set "FLAGS=--app=%URL% --start-maximized --no-first-run --no-default-browser-check --disable-component-update --disable-features=OptimizationGuideOnDeviceModel,OptimizationHints,OptimizationHintsFetching"
+REM 전용 프로필: 이미 켜 둔 크롬에 얹히면 좁은 창으로 열리므로 따로 띄워 화면에 꽉 채운다
+set "FLAGS=--app=%URL% --start-maximized --user-data-dir="%~dp0data\.chrome-profile" --no-first-run --no-default-browser-check --disable-component-update --disable-features=OptimizationGuideOnDeviceModel,OptimizationHints,OptimizationHintsFetching"
 
 if exist "%C1%"      ( start "" "%C1%" %FLAGS%
 ) else if exist "%C2%" ( start "" "%C2%" %FLAGS%
-) else if exist "%E1%" ( start "" "%E1%" --app=%URL% --start-maximized
-) else if exist "%E2%" ( start "" "%E2%" --app=%URL% --start-maximized
+) else if exist "%E1%" ( start "" "%E1%" %FLAGS%
+) else if exist "%E2%" ( start "" "%E2%" %FLAGS%
 ) else ( start "" "%URL%" )
 
 exit /b 0

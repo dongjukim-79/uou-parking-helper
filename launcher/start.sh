@@ -56,7 +56,9 @@ done
 if [ -z "$BROWSER" ]; then open "$URL"; exit 0; fi
 
 # --disable-component-update 등: Chrome이 전용 프로필에 온디바이스 AI 모델(수 GB)을 받지 않게 막는다
-"$BROWSER" --app="$URL" --start-maximized --window-position=0,0 \
+# 맥의 크롬은 --start-maximized를 무시하므로, 메뉴 막대와 Dock을 뺀 화면 크기를 읽어 그대로 연다
+read -r WX WY WW WH <<< "$(osascript -l JavaScript -e 'ObjC.import("AppKit"); const s = $.NSScreen.mainScreen, f = s.visibleFrame, t = s.frame; [f.origin.x, t.size.height - f.origin.y - f.size.height, f.size.width, f.size.height].map(Math.round).join(" ")' 2>/dev/null)"
+"$BROWSER" --app="$URL" --window-position="${WX:-0},${WY:-0}" --window-size="${WW:-1440},${WH:-900}" \
   --user-data-dir="$DATA/.chrome-profile" --no-first-run --no-default-browser-check \
   --disable-component-update \
   --disable-features=OptimizationGuideOnDeviceModel,OptimizationHints,OptimizationHintsFetching >/dev/null 2>&1
