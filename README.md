@@ -10,9 +10,19 @@
 
 설명서를 읽지 않아도 영상만 따라 하면 됩니다. 위 그림은 실제 프로그램을 가상 자료로 돌린 화면이고, 차량번호와 이름은 모두 지어낸 값입니다.
 
-<!-- family-line:start -->
-**같은 제작자의 도구:** [UWIN MCP](https://github.com/dongjukim-79/uwin-mcp-dist) · [울산대 규정 MCP](https://github.com/dongjukim-79/uou-rule-mcp) · [가명화 MCP](https://github.com/dongjukim-79/pseudonymizer-mcp) · [행사의 여왕](https://github.com/dongjukim-79/UOU_Event_Helper) · [UOU 디자인 문법](https://github.com/dongjukim-79/uou-design-md) → [전체 보기](#함께-만든-도구)
-<!-- family-line:end -->
+<!-- family:start -->
+<!-- cards -->
+### 이런 도구도 만들었습니다
+
+<p>
+<a href="https://github.com/dongjukim-79/uwin-mcp-dist"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/uwin.png" width="270" alt="품의를 말로 올리고 싶다면 — UWIN MCP"></a>
+<a href="https://github.com/dongjukim-79/uou-rule-mcp"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/rule.png" width="270" alt="규정 조문을 바로 찾고 싶다면 — 울산대 규정 MCP"></a>
+<a href="https://github.com/dongjukim-79/pseudonymizer-mcp"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/pseudo.png" width="270" alt="AI에 명단을 넣기 불안하다면 — 가명화 MCP"></a>
+<a href="https://github.com/dongjukim-79/UOU_Event_Helper"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/event.png" width="270" alt="행사 서류가 산더미라면 — 행사의 여왕"></a>
+<a href="https://github.com/dongjukim-79/uou-design-md"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/design.png" width="270" alt="문서를 학교답게 꾸미려면 — UOU 디자인 문법"></a>
+<a href="#함께-만든-도구"><img src="https://dongjukim-79.github.io/uou-design-md/assets/family/all.png" width="270" alt="함께 만든 도구 전체 보기"></a>
+</p>
+<!-- family:end -->
 
 > **비공식 도구입니다.** 울산대학교나 나이스파크가 만들거나 보증하지 않습니다. 본인에게 발급된 계정으로만, 소속 기관과 nicepark의 이용 조건 안에서 쓰세요.
 
